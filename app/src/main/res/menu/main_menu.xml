@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:title="字体大小">
+        <menu>
+            <item android:id="@+id/size_small" android:title="小(10号)"/>
+            <item android:id="@+id/size_mid" android:title="中(16号)"/>
+            <item android:id="@+id/size_big" android:title="大(20号)"/>
+        </menu>
+    </item>
+    <item android:id="@+id/item_normal" android:title="普通菜单项"/>
+    <item android:title="字体颜色">
+        <menu>
+            <item android:id="@+id/color_red" android:title="红色"/>
+            <item android:id="@+id/color_black" android:title="黑色"/>
+        </menu>
+    </item>
+</menu>

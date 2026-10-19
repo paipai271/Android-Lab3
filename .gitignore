@@ -1,0 +1,19 @@
+# Gradle
+.gradle
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Android Studio
+.idea/
+*.iml
+local.properties
+captures/
+.navigation/
+
+# 多子项目：忽略所有子项目app下的build编译文件夹
+*/app/build/
+*.apk
+*.ap_
+
+# Log
+*.log
