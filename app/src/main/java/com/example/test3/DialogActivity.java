@@ -15,6 +15,7 @@ public class DialogActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_dialog);
+        SystemBarInsets.apply(this);
 
         //打开登录弹窗按钮
         Button btnOpenDialog = findViewById(R.id.btn_open_dialog);

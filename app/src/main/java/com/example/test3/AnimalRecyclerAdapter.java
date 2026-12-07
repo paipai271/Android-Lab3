@@ -5,8 +5,10 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
+
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+
 import java.util.List;
 
 public class AnimalRecyclerAdapter extends RecyclerView.Adapter<AnimalRecyclerAdapter.AnimalViewHolder> {
@@ -15,15 +17,15 @@ public class AnimalRecyclerAdapter extends RecyclerView.Adapter<AnimalRecyclerAd
     private OnItemClickListener listener;
 
     //点击回调接口
-    public interface OnItemClickListener{
+    public interface OnItemClickListener {
         void onItemClick(int position);
     }
 
-    public void setOnItemClickListener(OnItemClickListener listener){
+    public void setOnItemClickListener(OnItemClickListener listener) {
         this.listener = listener;
     }
 
-    public AnimalRecyclerAdapter(List<Animal> list){
+    public AnimalRecyclerAdapter(List<Animal> list) {
         this.animalList = list;
     }
 
@@ -31,7 +33,7 @@ public class AnimalRecyclerAdapter extends RecyclerView.Adapter<AnimalRecyclerAd
     @Override
     public AnimalViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View itemView = LayoutInflater.from(parent.getContext())
-                .inflate(R.layout.item_recycler_animal,parent,false);
+                .inflate(R.layout.item_recycler_animal, parent, false);
         return new AnimalViewHolder(itemView);
     }
 
@@ -42,9 +44,10 @@ public class AnimalRecyclerAdapter extends RecyclerView.Adapter<AnimalRecyclerAd
         holder.ivImg.setImageResource(animal.getImgResId());
 
         //条目点击
-        holder.itemView.setOnClickListener(v->{
-            if(listener!=null){
-                listener.onItemClick(holder.getAdapterPosition());
+        holder.itemView.setOnClickListener(v -> {
+            int pos = holder.getBindingAdapterPosition();
+            if (listener != null && pos != RecyclerView.NO_POSITION) {
+                listener.onItemClick(pos);
             }
         });
     }
@@ -55,9 +58,10 @@ public class AnimalRecyclerAdapter extends RecyclerView.Adapter<AnimalRecyclerAd
     }
 
     //ViewHolder
-    public static class AnimalViewHolder extends RecyclerView.ViewHolder{
+    public static class AnimalViewHolder extends RecyclerView.ViewHolder {
         TextView tvName;
         ImageView ivImg;
+
         public AnimalViewHolder(@NonNull View itemView) {
             super(itemView);
             tvName = itemView.findViewById(R.id.tv_recycler_name);
